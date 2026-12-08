@@ -61,48 +61,8 @@
     </div>
 </div>
 
-<div class="row">
-    <section class="col-lg-6 connectedSortable">
-            <!-- BAR CHART -->
-            <div class="card card-teal">
-                <div class="card-header">
-                    <h3 class="card-title">Visitas/Últimos 6 meses</h3>
-
-                    <div class="card-tools">
-                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i>
-                    </button>
-                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="chart">
-                    <canvas id="barChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
-                    </div>
-                </div>
-                <!-- /.card-body -->
-            </div>
-            <!-- /.card -->
-        </section>
-        <section class="col-lg-6 connectedSortable">
-        <!-- DONUT CHART -->
-        <div class="card card-teal">
-            <div class="card-header">
-            <h3 class="card-title">Dispositivos/Últimos 6 meses</h3>
-
-            <div class="card-tools">
-                <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i>
-                </button>
-                <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
-            </div>
-            </div>
-            <div class="card-body">
-            <canvas id="donutChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
-            </div>
-            <!-- /.card-body -->
-        </div>
-        <!-- /.card -->
-        </section>
-    </div><!-- /.row -->
+{{-- Analytics (Livewire + Tailwind) --}}
+<livewire:admin.analytics-dashboard />
 
 
 <div class="row">
@@ -296,6 +256,10 @@
 @endsection
 
 @section('css')
+@livewireStyles
+@if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+    @vite('resources/css/analytics.css')
+@endif
 <link rel="stylesheet" href="{{url(asset('backend/plugins/ekko-lightbox/ekko-lightbox.css'))}}">
 <style>
     .info-box .info-box-content {   
@@ -305,6 +269,7 @@
 @endsection
 
 @section('js')
+@livewireScripts
 <script src="{{url(asset('backend/plugins/ekko-lightbox/ekko-lightbox.min.js'))}}"></script>
     <script>  
     $(function (){

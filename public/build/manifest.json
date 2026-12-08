@@ -1,0 +1,11 @@
+{
+  "resources/css/analytics.css": {
+    "file": "assets/analytics-Dcgfgtfe.css",
+    "name": "analytics",
+    "names": [
+      "analytics.css"
+    ],
+    "src": "resources/css/analytics.css",
+    "isEntry": true
+  }
+}

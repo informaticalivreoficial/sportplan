@@ -69,7 +69,7 @@
                                 <h2><a href="{{route(($postmais->tipo == 'artigo' ? 'web.blog.artigo' : 'web.noticia'), ['slug' => $postmais->slug] )}}">{{$postmais->titulo}}</a></h2>
                                 <div class="post-meta">
                                     <span class="d-block"><a href="{{route('web.blog.categoria', [ 'slug' => $postmais->categoriaObject->slug ])}}">{{$postmais->categoriaObject->titulo}}</a></span>
-                                    <span class="date-read">{{ Carbon\Carbon::parse($postmais->created_at)->formatLocalized('%d, %B %Y') }}</span>
+                                    <span class="date-read">{{ Carbon\Carbon::parse($postmais->created_at)->translatedFormat('d, F Y') }}</span>
                                 </div>
                             </div>
                         </div>

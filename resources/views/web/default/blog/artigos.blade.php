@@ -17,7 +17,7 @@
                                         <p class="mb-3">{!! Words($post->content, 19) !!}</p>
                                         <div class="post-meta">
                                             <span class="d-block"><a href="{{route('web.blog.categoria', [ 'slug' => $post->categoriaObject->slug ])}}">{{$post->categoriaObject->titulo}}</a></span>
-                                            <span class="date-read">{{ Carbon\Carbon::parse($post->created_at)->formatLocalized('%d, %B %Y') }}</span>
+                                            <span class="date-read">{{ Carbon\Carbon::parse($post->created_at)->translatedFormat('d, F Y') }}</span>
                                         </div>
                                     </div>
                                 </div>

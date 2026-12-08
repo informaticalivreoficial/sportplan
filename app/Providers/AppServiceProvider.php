@@ -28,7 +28,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        URL::forceScheme('https');
+        // Em produção a aplicação roda atrás de HTTPS; em local (Sail) só há HTTP.
+        if (app()->environment('production')) {
+            URL::forceScheme('https');
+        }
         Schema::defaultStringLength(191);
         Blade::aliasComponent('admin.components.message', 'message');
 

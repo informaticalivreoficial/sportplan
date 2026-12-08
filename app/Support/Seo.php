@@ -26,10 +26,10 @@ class Seo
             'pt_BR',
             'article'
         )->publisher(
-            env('CLIENT_SOCIAL_FACEBOOK_PAGE'),
-            env('CLIENT_SOCIAL_FACEBOOK_AUTHOR')
+            config('services.social.facebook_page', ''),
+            config('services.social.facebook_author', '')
         )->facebook(
-            env('CLIENT_SOCIAL_FACEBOOK_APP')
+            config('services.social.facebook_app', '')
         );
     }
 

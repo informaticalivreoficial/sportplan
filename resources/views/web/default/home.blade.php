@@ -64,7 +64,7 @@
                                         <p>{!! $noticia->content_web !!}</p>
                                         <div class="post-meta">
                                             <span class="d-block"><a href="{{route('web.blog.categoria', [ 'slug' => $noticia->categoriaObject->slug ])}}">{{$noticia->categoriaObject->titulo}}</a></span>
-                                            <span class="date-read">{{ Carbon\Carbon::parse($noticia->created_at)->formatLocalized('%d, %B %Y') }}</span>
+                                            <span class="date-read">{{ Carbon\Carbon::parse($noticia->created_at)->translatedFormat('d, F Y') }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -79,7 +79,7 @@
                                             <h2><a href="{{route('web.noticia', ['slug' => $noticia->slug ])}}">{{$noticia->titulo}}</a></h2>
                                             <div class="post-meta">
                                                 <span class="d-block"><a href="{{route('web.blog.categoria', [ 'slug' => $noticia->categoriaObject->slug ])}}">{{$noticia->categoriaObject->titulo}}</a></span>
-                                                <span class="date-read">{{ Carbon\Carbon::parse($noticia->created_at)->formatLocalized('%d, %B %Y') }}</span>
+                                                <span class="date-read">{{ Carbon\Carbon::parse($noticia->created_at)->translatedFormat('d, F Y') }}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -104,7 +104,7 @@
                                 <h2><a href="{{route('web.blog.artigo', ['slug' => $artigo->slug ])}}">{{$artigo->titulo}}</a></h2>
                                 <div class="post-meta">
                                     <span class="d-block"><a href="{{route('web.blog.categoria', [ 'slug' => $artigo->categoriaObject->slug ])}}">{{$artigo->categoriaObject->titulo}}</a></span>
-                                    <span class="date-read">{{ Carbon\Carbon::parse($artigo->created_at)->formatLocalized('%d, %B %Y') }}</span>
+                                    <span class="date-read">{{ Carbon\Carbon::parse($artigo->created_at)->translatedFormat('d, F Y') }}</span>
                                 </div>
                             </div>
                         </div>
